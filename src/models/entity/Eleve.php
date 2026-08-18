@@ -1,26 +1,26 @@
 <?php
 
-class Eleve
-{
+class Eleve {
+
     private $id;
     private $nom;
     private $prenom;
     private $dateNaissance;
-    private $nomEtablissement;
     private $matricule;
-    private $nomCompletResponsable;
-    private $telephoneResponsable;
+    private Statut $statut;
+    private Responsable $responsable;
+    // private array $inscriptions;
+ 
 
-
-    public function __construct($nom, $prenom, $dateNaissance ,  $nomEtablissement, $matricule, $nomCompletResponsable, $telephoneResponsable)
+    public function __construct($nom, $prenom, $dateNaissance ,  $matricule, Statut $statut , Responsable $responsable)
     {
         $this->nom = $nom;
         $this->prenom = $prenom;
         $this->dateNaissance = $dateNaissance;
-        $this->nomEtablissement = $nomEtablissement;
         $this->matricule = $matricule;
-        $this->nomCompletResponsable = $nomCompletResponsable;
-        $this->telephoneResponsable = $telephoneResponsable;
+        $this->statut = $statut;
+        $this->responsable = $responsable;
+       
     }
 
     public function getId()
@@ -43,25 +43,25 @@ class Eleve
         return $this->dateNaissance;
     }
 
-    public function getNomEtablissement()
-    {
-        return $this->nomEtablissement;
-    }
-
     public function getMatricule()
     {
         return $this->matricule;
     }
 
-    public function getNomCompletResponsable()
-    {
-        return $this->nomCompletResponsable;
+    public function getStatut(){
+
+        return $this->statut;
     }
 
+    public function getResponsable(){
 
-    public function getTelephoneResponsable()
-    {
-        return $this->telephoneResponsable;
+        return $this->responsable;
     }
+
+    // public function getInscriptions(){
+
+    //     return $this->inscriptions;
+
+    // }
 
 }
